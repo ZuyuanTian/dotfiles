@@ -1,0 +1,15 @@
+#Clash use https, set the follwing credential to let gh(github CLI) provide the identity verification
+[credential "https://github.com"]
+    helper =
+    helper = !/usr/bin/gh auth git-credential
+[user]
+	email = tianzuyuan@gmail.com
+	name = ZuyuanTian
+[core]
+	editor = vim
+[alias]
+	br = branch
+    ci = commit
+    st = status
+    last = log -1 HEAD
+    graph = log --all --graph --decorate --oneline

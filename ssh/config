@@ -1,0 +1,5 @@
+eost github.com 
+    HostName github.com 
+    user git
+    IdentityFile ~/.ssh/id_ed25519 
+    ProxyCommand nc -X connect -x 127.0.0.1:7897 %h %p 
