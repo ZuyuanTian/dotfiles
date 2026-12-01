@@ -4,14 +4,14 @@ set -e
 dotfiles="$HOME/dotfiles"
 
 if [ ! -d "$dotfiles" ]; then
-    echo "找不到 $dotfiles" >&2
+    echo "cannot find $dotfiles" >&2
     exit 1
 fi
 
-# 提前确认需要的配置文件都存在
+# confirm dotfiles are complete
 for file in .vimrc .gitconfig ssh/config; do
     if [ ! -f "$dotfiles/$file" ]; then
-        echo "找不到配置文件：$dotfiles/$file" >&2
+        echo "cannot find file：$dotfiles/$file" >&2
         exit 1
     fi
 done
@@ -25,23 +25,23 @@ link_file() {
     local source="$1"
     local target="$2"
 
-    # 已经正确链接时，跳过
+    # skip if correct file links have been set 
     if [ -L "$target" ] && [ "$(readlink -- "$target")" = "$source" ]; then
-        echo "已存在链接：$target"
+        echo "link exist：$target"
         return
     fi
 
-    # 有旧配置时才创建备份目录
+    # create backup folder if there are old dotfiles detected 
     if [ -e "$target" ] || [ -L "$target" ]; then
         if [ -z "$backup" ]; then
             backup=$(mktemp -d "$HOME/dotfiles-backup.XXXXXX")
-            echo "备份目录：$backup"
+            echo "back folder：$backup"
         fi
         mv -- "$target" "$backup/$(basename -- "$target")"
     fi
 
     ln -s -- "$source" "$target"
-    echo "已建立链接：$target -> $source"
+    echo "soft link established：$target -> $source"
 }
 
 link_file "$dotfiles/.vimrc" "$HOME/.vimrc"

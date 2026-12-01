@@ -10,15 +10,15 @@ if uname -r | grep -qi microsoft; then
             proxy_host=$(ip -4 route show default | awk '/default/ {print $3; exit}')
             ;;
         *)
-            echo "无法识别或不支持当前 WSL 网络模式" >&2
+            echo "cannot recognize the current WSL networking mode, should be mirrored/nat" >&2
             exit 1
             ;;
     esac
 fi
 
 if [ -z "$proxy_host" ]; then
-    echo "未获取到代理地址" >&2
+    echo "cannot obtain proxy host" >&2
     exit 1
 fi
-
+# port 7897 should be referred to Clash settings 
 exec nc -X connect -x "$proxy_host:7897" "$1" "$2"
