@@ -78,6 +78,16 @@ inoremap <Left>  <ESC>:echoe "Use h"<CR>
 inoremap <Right> <ESC>:echoe "Use l"<CR>
 inoremap <Up>    <ESC>:echoe "Use k"<CR>
 inoremap <Down>  <ESC>:echoe "Use j"<CR>
-"set tapstop = 2 spaces"
-set ts=4
+" use 4 spaces as tab in normal files
+set tabstop=4
+set softtabstop=4
+set shiftwidth=4
 set expandtab
+
+filetype plugin indent on
+
+" Use real Tab in Makefile
+augroup makefile_indent
+    autocmd!
+    autocmd FileType make setlocal noexpandtab tabstop=4 shiftwidth=4 softtabstop=4
+augroup END
