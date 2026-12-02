@@ -9,7 +9,7 @@ if [ ! -d "$dotfiles" ]; then
 fi
 
 # confirm dotfiles are complete
-for file in .vimrc .gitconfig ssh/config; do
+for file in .vimrc .gitconfig .tmux.conf ssh/config; do
     if [ ! -f "$dotfiles/$file" ]; then
         echo "cannot find file：$dotfiles/$file" >&2
         exit 1
@@ -47,3 +47,11 @@ link_file() {
 link_file "$dotfiles/.vimrc" "$HOME/.vimrc"
 link_file "$dotfiles/.gitconfig" "$HOME/.gitconfig"
 link_file "$dotfiles/ssh/config" "$HOME/.ssh/config"
+link_file "$dotfiles/.tmux.conf" "$HOME/.tmux.conf"
+
+
+# Reload tmux configuration if tmux is installed and a session exists
+if command -v tmux >/dev/null 2>&1 && tmux has-session 2>/dev/null; then
+        tmux source-file "$HOME/.tmux.conf"
+            echo "tmux configuration reloaded"
+fi
